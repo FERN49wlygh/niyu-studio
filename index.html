@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="泥语手势数字泥塑共创台的三维工作台" />
+    <title>泥语 · 数字泥塑工作台</title>
+    <script type="module" crossorigin src="/niyu-studio/assets/index-BfUcm1Bb.js"></script>
+    <link rel="stylesheet" crossorigin href="/niyu-studio/assets/index-Eb2PX1v6.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true"><span></span></div>
+          <div><h1>泥语 <span>NIYU</span></h1><p>手势数字泥塑共创台</p></div>
+        </div>
+        <p class="tagline">让双手与数字泥土对话。</p>
+      </div>
+    </header>
+    <main class="workspace">
+      <aside class="panel tools" aria-labelledby="tools-title">
+        <h2 id="tools-title">塑形工具</h2>
+        <button id="tool-auto" class="control gesture-toggle" type="button" aria-pressed="true" disabled>自动手势</button>
+        <div class="tool-list">
+          <button id="tool-press" type="button" aria-pressed="false" aria-labelledby="tool-press-name" disabled>
+            <span class="tool-icon" aria-hidden="true">●</span><span><strong id="tool-press-name">压泥</strong><small>压出凹痕</small></span>
+          </button>
+          <button id="tool-pull" type="button" aria-pressed="false" aria-labelledby="tool-pull-name" aria-describedby="tool-pull-effect" disabled>
+            <span class="tool-icon" aria-hidden="true">✦</span><span><strong id="tool-pull-name">拉泥</strong><small id="tool-pull-effect">拉出凸起</small></span>
+          </button>
+          <button id="tool-smooth" type="button" aria-pressed="false" aria-labelledby="tool-smooth-name" aria-describedby="tool-smooth-effect" disabled>
+            <span class="tool-icon" aria-hidden="true">≈</span><span><strong id="tool-smooth-name">抹平</strong><small id="tool-smooth-effect">抚平局部</small></span>
+          </button>
+          <button id="tool-carve" type="button" aria-pressed="false" aria-labelledby="tool-carve-name" aria-describedby="tool-carve-effect" disabled>
+            <span class="tool-icon" aria-hidden="true">／</span><span><strong id="tool-carve-name">刻线</strong><small id="tool-carve-effect">划出浅槽</small></span>
+          </button>
+          <button id="tool-paint" type="button" aria-pressed="false" aria-labelledby="tool-paint-name" disabled>
+            <span class="tool-icon" aria-hidden="true">◉</span><span><strong id="tool-paint-name">涂色</strong><small>在泥面上色</small></span>
+          </button>
+        </div>
+        <div id="paint-settings" class="paint-settings" hidden>
+          <div class="paint-custom">
+            <label for="paint-color">自定义颜色</label>
+            <input id="paint-color" type="color" value="#167c92" />
+          </div>
+          <div class="paint-palette" role="group" aria-label="预设颜色">
+            <button type="button" data-color="#ff0000" aria-label="纯红" aria-pressed="false" title="纯红"></button>
+            <button type="button" data-color="#ff8800" aria-label="橙色" aria-pressed="false" title="橙色"></button>
+            <button type="button" data-color="#ffdd00" aria-label="黄色" aria-pressed="false" title="黄色"></button>
+            <button type="button" data-color="#00ff00" aria-label="纯绿" aria-pressed="false" title="纯绿"></button>
+            <button type="button" data-color="#00ffff" aria-label="青色" aria-pressed="false" title="青色"></button>
+            <button type="button" data-color="#0000ff" aria-label="纯蓝" aria-pressed="false" title="纯蓝"></button>
+            <button type="button" data-color="#8000ff" aria-label="紫色" aria-pressed="false" title="紫色"></button>
+            <button type="button" data-color="#ff69b4" aria-label="粉色" aria-pressed="false" title="粉色"></button>
+            <button type="button" data-color="#000000" aria-label="黑色" aria-pressed="false" title="黑色"></button>
+            <button type="button" data-color="#ffffff" aria-label="白色" aria-pressed="false" title="白色"></button>
+          </div>
+        </div>
+        <fieldset class="precision" id="precision-controls" disabled>
+          <legend>精度设置</legend>
+          <div class="setting">
+            <div><label for="brush-size">笔刷大小</label><output id="brush-value" for="brush-size">100%</output></div>
+            <input id="brush-size" type="range" min="35" max="150" value="100" step="5" />
+            <div class="range-labels"><span>细</span><span>宽</span></div>
+          </div>
+          <div class="setting">
+            <div><label for="cursor-speed">光标灵敏度</label><output id="speed-value" for="cursor-speed">100%</output></div>
+            <input id="cursor-speed" type="range" min="65" max="145" value="100" step="5" />
+            <div class="range-labels"><span>稳</span><span>快</span></div>
+          </div>
+          <div class="setting">
+            <div><label for="depth-strength">推拉响应</label><output id="depth-strength-value" for="depth-strength">100%</output></div>
+            <input id="depth-strength" type="range" min="60" max="180" value="100" step="5" />
+            <div class="range-labels"><span>细</span><span>强</span></div>
+          </div>
+          <label class="check"><input id="cursor-stabilize" type="checkbox" checked /> 光标防抖</label>
+        </fieldset>
+      </aside>
+      <section class="panel studio" aria-labelledby="studio-title">
+        <div class="studio-header">
+          <div class="studio-title"><h2 id="studio-title">三维工作台</h2><span id="gesture-activity" role="status">静待</span>
+            <div id="depth-indicator" class="depth-indicator" hidden>
+              <meter id="depth-meter" min="0" max="100" value="0" aria-label="推拉强度"></meter>
+              <span id="depth-percent" aria-hidden="true">0%</span>
+            </div>
+          </div>
+          <div class="studio-actions" role="group" aria-label="编辑和视角">
+            <button id="undo-pull" class="control" type="button" disabled><span aria-hidden="true">↶</span> 撤销</button>
+            <button id="redo-pull" class="control" type="button" disabled><span aria-hidden="true">↷</span> 重做</button>
+            <button id="reset-clay" class="control" type="button" title="恢复初始形状和泥色，可撤销" disabled>重置泥团</button>
+            <button id="reset-view" class="control" type="button" disabled>重置视角</button>
+          </div>
+        </div>
+        <div class="viewport">
+          <div id="scene" aria-label="可旋转和缩放的三维泥球"></div>
+          <div id="clay-cursor" class="clay-cursor" hidden aria-hidden="true"></div>
+          <div id="clay-cursor-secondary" class="clay-cursor" hidden aria-hidden="true"></div>
+          <p id="scene-error" role="status" hidden>三维画面无法启动。请尝试用最新版 Chrome 或 Edge 打开，并确认浏览器已启用图形加速。</p>
+          <p class="view-hint">左键拖动旋转 · 滚轮缩放</p>
+        </div>
+        <div class="studio-export" role="group" aria-label="导出泥坯">
+          <p id="export-status" class="muted" role="status"></p>
+          <div class="studio-actions">
+            <button id="export-glb" class="control" type="button" disabled>导出 GLB</button>
+            <button id="export-stl" class="control" type="button" disabled>导出 STL</button>
+          </div>
+        </div>
+      </section>
+      <aside class="panel guide" aria-labelledby="guide-title">
+        <section class="camera" aria-labelledby="camera-title">
+          <div class="camera-heading"><h2 id="camera-title">手部追踪</h2><p id="pinch-status" class="pinch-status" hidden></p></div>
+          <p id="camera-status" class="muted" role="status">摄像头已关闭。</p>
+          <div id="camera-preview" hidden>
+            <video id="hand-video" autoplay muted playsinline aria-label="镜像双手追踪预览"></video>
+            <canvas id="hand-overlay" aria-hidden="true"></canvas>
+          </div>
+          <p id="hand-legend" class="hand-legend" hidden>
+            <span class="legend-primary">蓝色手</span><span class="legend-secondary">紫色手</span>
+          </p>
+          <button id="camera-toggle" class="control primary" type="button">开启摄像头</button>
+          <button id="gesture-pause" class="control" type="button" aria-keyshortcuts="P" hidden>暂停手势（P）</button>
+        </section>
+        <section class="gesture-guide">
+          <h2 id="guide-title">动作与效果</h2>
+          <p>橙色靶心用于单指按压，蓝色双夹角用于双指捏拉。瞄准正中心的小点。手动选「压泥」时，用两指捏合控制深度。</p>
+          <div id="paint-mode-guide" class="paint-mode-guide" hidden>选好颜色后，用拇指和食指捏合，沿泥面移动上色。松手结束。</div>
+          <dl>
+            <div><dt>握拳</dt><dd>结束当前操作，握拳移动时静待。</dd></div>
+            <div data-tone="smooth"><dt>掌心横扫</dt><dd>移动掌心抹平泥面，停住即停止。</dd></div>
+            <div data-tone="press"><dt>掌心前推</dt><dd>掌心对准后，朝摄像头推，压扁这一块泥面。</dd></div>
+            <div data-tone="press"><dt>食指</dt><dd>只伸食指，拇指靠在弯曲的中指旁。指尖停留，白圈走满后按压。</dd></div>
+            <div data-tone="pull"><dt>捏合</dt><dd>先用球面圆环瞄准，再捏住。往回收手会拉凸，向旁边移动会拉伸。</dd></div>
+            <div data-tone="view"><dt>双掌</dt><dd>双手同向平移可环绕，拉开可放大，靠近可缩小。</dd></div>
+          </dl>
+        </section>
+      </aside>
+    </main>
+  </body>
+</html>
