@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="泥语手势数字泥塑共创台的三维工作台" />
     <title>泥语 · 数字泥塑工作台</title>
-    <script type="module" crossorigin src="/niyu-studio/assets/index-BfUcm1Bb.js"></script>
-    <link rel="stylesheet" crossorigin href="/niyu-studio/assets/index-Eb2PX1v6.css">
+    <script type="module" crossorigin src="/niyu-studio/assets/index-G5qk-LBm.js"></script>
+    <link rel="stylesheet" crossorigin href="/niyu-studio/assets/index-B261Xtgr.css">
   </head>
   <body>
     <header class="topbar">
@@ -109,7 +109,7 @@
       </section>
       <aside class="panel guide" aria-labelledby="guide-title">
         <section class="camera" aria-labelledby="camera-title">
-          <div class="camera-heading"><h2 id="camera-title">手部追踪</h2><p id="pinch-status" class="pinch-status" hidden></p></div>
+          <div class="camera-heading"><h2 id="camera-title">手势摄像头</h2><p id="pinch-status" class="pinch-status" hidden></p></div>
           <p id="camera-status" class="muted" role="status">摄像头已关闭。</p>
           <div id="camera-preview" hidden>
             <video id="hand-video" autoplay muted playsinline aria-label="镜像双手追踪预览"></video>
@@ -119,6 +119,7 @@
             <span class="legend-primary">蓝色手</span><span class="legend-secondary">紫色手</span>
           </p>
           <button id="camera-toggle" class="control primary" type="button">开启摄像头</button>
+          <button id="camera-compat" class="control" type="button" hidden>无关键点？切换兼容模式</button>
           <button id="gesture-pause" class="control" type="button" aria-keyshortcuts="P" hidden>暂停手势（P）</button>
         </section>
         <section class="gesture-guide">
